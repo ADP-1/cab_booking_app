@@ -1,31 +1,30 @@
-import java.util.ArrayList;
-import java.util.List;
-
+import java.util.*;
 public class RideBookingSystem {
-    public List<Ride> rideList = new ArrayList<Ride>();
+    private List<Ride> rideList = new ArrayList<>();
 
-    registerUser(){
 
-    }
-
-    login(){
-
-    }
-
-    public void createRide(String source, String destination, int total_seats, int available_seats, double fare){
-        Ride ride = new Ride(source, destination, total_seats, available_seats, fare);
+    public void addRide(Ride ride) {
         rideList.add(ride);
     }
 
-    public List<Ride> getAllRide() {
+
+    public List<Ride> getAllRides() {
         return rideList;
     }
 
-    searchRide(){
 
+    public List<Ride> searchRide(String source, String destination) {
+        List<Ride> result = new ArrayList<>();
+        for (Ride r : rideList) {
+            if (r.source.equalsIgnoreCase(source) && r.destination.equalsIgnoreCase(destination) && r.availableSeats > 0) {
+                result.add(r);
+            }
+        }
+        return result;
     }
 
-    bookRide(){
 
+    public boolean bookRide(Ride ride, int seats) {
+        return ride.bookSeat(seats);
     }
 }
