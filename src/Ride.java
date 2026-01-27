@@ -1,31 +1,35 @@
+import java.util.*;
+
 public class Ride {
 
     String source;
     String destination;
-    int total_seats;
-    int available_seats;
+    int totalSeats;
+    int availableSeats;
     double fare;
-    User created_by;
+    User createdBy;
 
-
-    public Ride(String source, String destination, int total_seats, int available_seats, double fare , User created_by) {
+    public Ride(String source, String destination, int totalSeats, int availableSeats, double fare, User createdBy) {
         this.source = source;
         this.destination = destination;
-        this.total_seats = total_seats;
-        this.available_seats = available_seats;
+        this.totalSeats = totalSeats;
+        this.availableSeats = availableSeats;
         this.fare = fare;
-        this.created_by = created_by;
+        this.createdBy = createdBy;
+    }
+
+    public boolean bookSeat(int seats) {
+        if (seats <= availableSeats) {
+            availableSeats -= seats;
+            return true;
+        }
+        return false;
     }
 
     @Override
     public String toString() {
-        return "Ride{" +
-                "source='" + source + '\'' +
-                ", destination='" + destination + '\'' +
-                ", total_seats=" + total_seats +
-                ", available_seats=" + available_seats +
-                ", fare=" + fare +
-                ", created_by=" + created_by +
-                '}' +'\n';
+        return source + " → " + destination +
+                " | Seats: " + availableSeats + "/" + totalSeats +
+                " | ₹" + fare;
     }
 }
